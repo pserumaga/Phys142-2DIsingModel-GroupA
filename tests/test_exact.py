@@ -1,13 +1,13 @@
 #This file checks the simulation against the exact answer for a 4x4 lattice. 
 #Checks that the exact answer is within 4 standard deviations of the simulation result.
 
+import itertools
 import os
 import sys
-
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from ising import run_chain, energy, summarize  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src (claude)"))
+from ising import run_chain, energy, summarize  #noqa: E402
 
 def exact_4x4(T, B):
     """Exact <|m|>, <e>, chi, C for L=4 by summing all 2^16 states."""
@@ -17,7 +17,7 @@ def exact_4x4(T, B):
     Ms = states.sum(axis=1).astype(float)
     w = np.exp(-(Es - Es.min()) / T)
     Z = w.sum()
-    avg = lambda f: np.sum(w * f) / Z  # noqa: E731
+    avg = lambda f: np.sum(w * f) / Z  #noqa: E731
     am = np.abs(Ms) / N
     return {
         "absm": avg(am),
