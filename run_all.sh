@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 tests/test_exact.py
-cd scripts
+cd "scripts (claude)"
 for s in partA_autocorrelation partB_scans partC_finite_size ext_binder partD_phase_diagram ext_wolff; do
     echo "=== $s"
     python3 "$s.py" "$@"
